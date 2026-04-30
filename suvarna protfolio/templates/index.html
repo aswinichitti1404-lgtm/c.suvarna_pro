@@ -1,0 +1,502 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>C. Suvarna | Portfolio</title>
+    <!-- Google Fonts + Font Awesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header / Hero */
+        .hero {
+            background: linear-gradient(135deg, #1e1e2f 0%, #2d3a4a 100%);
+            color: white;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.2rem;
+            border-left: 3px solid #facc15;
+            padding-left: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0 1rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a, .contact-info span {
+            color: #e2e8f0;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: #facc15;
+        }
+
+        /* Cards & Grid */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: #facc15;
+            border-radius: 3px;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #eef2f6;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e293b;
+        }
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+        .badge {
+            background: #eef2ff;
+            color: #1e40af;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .project-item, .exp-item {
+            margin-bottom: 1.2rem;
+        }
+        .project-item strong, .exp-item strong {
+            font-size: 1.05rem;
+            display: block;
+            color: #0f172a;
+        }
+        .project-item p, .exp-item p {
+            color: #334155;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: #eef2f6;
+        }
+        .soft-hobby {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        .icon-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        /* Contact Form Styles */
+        .contact-form {
+            margin-top: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #facc15;
+        }
+        .submit-btn {
+            background: #facc15;
+            color: #0f172a;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .submit-btn:hover {
+            background: #eab308;
+            transform: scale(0.98);
+        }
+        .success-message {
+            background: #22c55e;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        .error-message {
+            background: #ef4444;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 680px) {
+            .hero-content h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .hero { padding: 1.8rem; }
+        }
+        .btn-resume {
+            display: inline-block;
+            background: #facc15;
+            color: #0f172a;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 0.8rem;
+            transition: 0.2s;
+        }
+        .btn-resume:hover {
+            background: #eab308;
+            transform: scale(0.98);
+        }
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HERO Section -->
+    <div class="hero" id="heroSection">
+        <div class="hero-content">
+            <h1 id="heroName">C. Suvarna</h1>
+            <div class="hero-tagline" id="heroSummary">Loading...</div>
+            <div class="contact-info" id="contactInfo"></div>
+            <a href="#" id="downloadBtn" class="btn-resume"><i class="fas fa-download"></i> Download Resume (PDF)</a>
+        </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="grid-2">
+        <!-- Left Column -->
+        <div>
+            <div class="card">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <div id="educationList"></div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-code"></i> Technical Skills</h3>
+                <div id="skillsList" class="badge-list"></div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-certificate"></i> Certifications</h3>
+                <div id="certsList" class="badge-list"></div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-heart"></i> Soft Skills & Hobbies</h3>
+                <div id="softSkillsList" class="badge-list" style="margin-bottom: 1rem;"></div>
+                <hr>
+                <div id="hobbiesList" class="soft-hobby icon-text"><i class="fas fa-palette"></i> <span id="hobbiesText"></span></div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+            <div class="card">
+                <h3><i class="fas fa-laptop-code"></i> Projects</h3>
+                <div id="projectsList"></div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <div id="experienceList"></div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-user-astronaut"></i> Profile Summary</h3>
+                <p id="profileSummaryText" style="line-height:1.5; color:#334155;"></p>
+            </div>
+
+            <!-- Contact Form Card -->
+            <div class="card">
+                <h3><i class="fas fa-envelope"></i> Get In Touch</h3>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="contactName" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="contactEmail" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="contactMessage" rows="4" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+                    <div id="successMessage" class="success-message"></div>
+                    <div id="errorMessage" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-envelope"></i> suvarnachagamreddy@gmail.com &nbsp;|&nbsp; 
+        <i class="fas fa-phone-alt"></i> 9705160148 <br>
+        © 2025 C. Suvarna | Built with Flask, MongoDB & deployed on Render
+    </footer>
+</div>
+
+<script>
+    // Fetch resume data from API endpoint and populate
+    async function loadPortfolioData() {
+        try {
+            const response = await fetch('/api/resume-data');
+            if (!response.ok) throw new Error('Network error');
+            const data = await response.json();
+
+            document.getElementById('heroName').innerText = data.name || 'C. Suvarna';
+            document.getElementById('heroSummary').innerHTML = data.profile_summary.substring(0, 150) + '...';
+            
+            const contactDiv = document.getElementById('contactInfo');
+            contactDiv.innerHTML = `
+                <span><i class="fas fa-envelope"></i> ${data.email}</span>
+                <span><i class="fas fa-phone-alt"></i> ${data.phone}</span>
+                <a href="${data.linkedin}" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="${data.github}" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            `;
+            
+            // Education
+            const eduContainer = document.getElementById('educationList');
+            eduContainer.innerHTML = '';
+            data.education.forEach(edu => {
+                const eduDiv = document.createElement('div');
+                eduDiv.className = 'project-item';
+                eduDiv.innerHTML = `<strong>${edu.degree}</strong><p>${edu.institution} ${edu.percentage ? `- ${edu.percentage}` : ''} ${edu.year ? `(${edu.year})` : ''}</p>`;
+                eduContainer.appendChild(eduDiv);
+            });
+            
+            // Skills
+            const skillsContainer = document.getElementById('skillsList');
+            skillsContainer.innerHTML = '';
+            data.skills.forEach(skill => {
+                const badge = document.createElement('span');
+                badge.className = 'badge';
+                badge.innerText = skill;
+                skillsContainer.appendChild(badge);
+            });
+            
+            // Certifications
+            const certContainer = document.getElementById('certsList');
+            certContainer.innerHTML = '';
+            data.certifications.forEach(cert => {
+                const badge = document.createElement('span');
+                badge.className = 'badge';
+                badge.innerText = cert;
+                certContainer.appendChild(badge);
+            });
+            
+            // Soft skills & Hobbies
+            const softContainer = document.getElementById('softSkillsList');
+            softContainer.innerHTML = '';
+            data.soft_skills.forEach(soft => {
+                const badge = document.createElement('span');
+                badge.className = 'badge';
+                badge.innerText = soft;
+                softContainer.appendChild(badge);
+            });
+            const hobbiesSpan = document.getElementById('hobbiesText');
+            hobbiesSpan.innerText = data.hobbies.join(' • ');
+            
+            // Projects
+            const projectContainer = document.getElementById('projectsList');
+            projectContainer.innerHTML = '';
+            data.projects.forEach(proj => {
+                const projectDiv = document.createElement('div');
+                projectDiv.className = 'project-item';
+                projectDiv.innerHTML = `<strong><i class="fas fa-folder-open"></i> ${proj.name}</strong><p>${proj.description}</p>`;
+                if(proj.technologies) {
+                    const techSpan = document.createElement('div');
+                    techSpan.className = 'badge-list';
+                    techSpan.style.marginTop = '0.5rem';
+                    proj.technologies.forEach(tech => {
+                        const badge = document.createElement('span');
+                        badge.className = 'badge';
+                        badge.innerText = tech;
+                        techSpan.appendChild(badge);
+                    });
+                    projectDiv.appendChild(techSpan);
+                }
+                projectContainer.appendChild(projectDiv);
+            });
+            
+            // Experience
+            const expContainer = document.getElementById('experienceList');
+            expContainer.innerHTML = '';
+            data.experience.forEach(exp => {
+                const expDiv = document.createElement('div');
+                expDiv.className = 'exp-item';
+                expDiv.innerHTML = `<strong><i class="fas fa-terminal"></i> ${exp.role}</strong><p>${exp.description}</p>`;
+                if(exp.duration) {
+                    const durationSpan = document.createElement('small');
+                    durationSpan.style.color = '#64748b';
+                    durationSpan.innerHTML = `<i class="far fa-calendar-alt"></i> ${exp.duration}`;
+                    expDiv.appendChild(document.createElement('br'));
+                    expDiv.appendChild(durationSpan);
+                }
+                expContainer.appendChild(expDiv);
+            });
+            
+            document.getElementById('profileSummaryText').innerText = data.profile_summary;
+            
+            const downloadBtn = document.getElementById('downloadBtn');
+            downloadBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.print();
+            });
+            
+        } catch (error) {
+            console.error('Failed to load data: ', error);
+            document.getElementById('profileSummaryText').innerHTML = '⚠️ Unable to load portfolio data. Please try again later.';
+        }
+    }
+    
+    // Contact form submission
+    const contactForm = document.getElementById('contactForm');
+    if(contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            const successDiv = document.getElementById('successMessage');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            successDiv.style.display = 'none';
+            errorDiv.style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ name, email, message, timestamp: new Date().toISOString() })
+                });
+                
+                const data = await response.json();
+                
+                if(response.ok) {
+                    successDiv.textContent = data.message || 'Message sent successfully!';
+                    successDiv.style.display = 'block';
+                    contactForm.reset();
+                    setTimeout(() => {
+                        successDiv.style.display = 'none';
+                    }, 5000);
+                } else {
+                    errorDiv.textContent = data.message || 'Failed to send message. Please try again.';
+                    errorDiv.style.display = 'block';
+                }
+            } catch(error) {
+                errorDiv.textContent = 'Network error. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        });
+    }
+    
+    loadPortfolioData();
+</script>
+</body>
+</html>

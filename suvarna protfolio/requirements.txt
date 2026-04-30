@@ -1,0 +1,12 @@
+Flask
+pymongo
+python-dotenv
+gunicorn
+dnspython
+certifi
+blinker
+click
+itsdangerous
+Jinja2
+MarkupSafe
+Werkzeug
